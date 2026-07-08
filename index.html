@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog Age Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="calculator" id="calculator">
+
+      <!-- LEFT: Input Panel -->
+      <section class="panel panel-input" aria-label="Dog age calculator inputs">
+        <div class="field-group">
+          <span class="field-label" id="breed-size-label">Breed Size</span>
+          <div class="size-grid" role="group" aria-labelledby="breed-size-label">
+            <button type="button" class="size-card" data-size="small" data-r="4" aria-pressed="false">
+              <span class="size-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="10" height="10" fill="none">
+                  <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="size-icon" aria-hidden="true">
+                <img src="assets/dog-small.webp" alt="" width="56" height="56" />
+              </span>
+              <span class="size-name">Small</span>
+              <span class="size-range">Under 20 lbs</span>
+            </button>
+
+            <button type="button" class="size-card active" data-size="medium" data-r="4.5" aria-pressed="true">
+              <span class="size-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="10" height="10" fill="none">
+                  <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="size-icon" aria-hidden="true">
+                <img src="assets/dog-medium.webp" alt="" width="56" height="56" />
+              </span>
+              <span class="size-name">Medium</span>
+              <span class="size-range">20–50 lbs</span>
+            </button>
+
+            <button type="button" class="size-card" data-size="large" data-r="5" aria-pressed="false">
+              <span class="size-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="10" height="10" fill="none">
+                  <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="size-icon" aria-hidden="true">
+                <img src="assets/dog-large.webp" alt="" width="56" height="56" />
+              </span>
+              <span class="size-name">Large</span>
+              <span class="size-range">50–90 lbs</span>
+            </button>
+
+            <button type="button" class="size-card" data-size="giant" data-r="6" aria-pressed="false">
+              <span class="size-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="10" height="10" fill="none">
+                  <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="size-icon" aria-hidden="true">
+                <img src="assets/dog-giant.webp" alt="" width="56" height="56" />
+              </span>
+              <span class="size-name">Giant</span>
+              <span class="size-range size-range-giant">90+ lbs</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="breed-select">Specific Breed (optional)</label>
+          <div class="select-wrap">
+            <select id="breed-select" class="breed-select" aria-describedby="breed-info">
+              <option value="">Select a breed…</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div id="breed-info" class="breed-info" hidden>
+            <p class="breed-info-row"><strong>Lifespan:</strong> <span id="breed-lifespan"></span></p>
+            <p class="breed-info-row"><strong>Senior from:</strong> <span id="breed-senior"></span></p>
+            <p class="breed-info-note" id="breed-note"></p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" id="dog-age-label">Dog's Age</span>
+          <div class="age-display" id="age-display" aria-live="polite">0 yrs 0 mo</div>
+          <input
+            type="range"
+            id="age-slider"
+            class="age-slider"
+            min="0"
+            max="240"
+            value="0"
+            step="1"
+            aria-labelledby="dog-age-label"
+            aria-valuemin="0"
+            aria-valuemax="240"
+            aria-valuenow="0"
+            aria-valuetext="0 years 0 months"
+          />
+          <div class="age-inputs">
+            <div class="age-input-field">
+              <label for="years-input">Years</label>
+              <div class="age-stepper">
+                <input
+                  type="text"
+                  id="years-input"
+                  class="age-num"
+                  value="0"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="2"
+                  autocomplete="off"
+                />
+                <div class="age-stepper-btns">
+                  <button type="button" class="age-step" data-target="years" data-dir="up" aria-label="Increase years">
+                    <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M2 8l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="age-step" data-target="years" data-dir="down" aria-label="Decrease years">
+                    <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="age-input-field">
+              <label for="months-input">Months</label>
+              <div class="age-stepper">
+                <input
+                  type="text"
+                  id="months-input"
+                  class="age-num"
+                  value="0"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="2"
+                  autocomplete="off"
+                />
+                <div class="age-stepper-btns">
+                  <button type="button" class="age-step" data-target="months" data-dir="up" aria-label="Increase months">
+                    <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M2 8l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="age-step" data-target="months" data-dir="down" aria-label="Decrease months">
+                    <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-calculate">
+            Calculate Human Age
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="credibility-note">Based on veterinary epigenetic-age research — not the outdated '×7' rule.</p>
+          <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Results Panel -->
+      <section class="panel panel-results" aria-label="Calculation results" id="results-panel">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity="0.5"/>
+              <path d="M22 28c0-2.5 2-4.5 4.5-4.5S31 25.5 31 28M33 28c0-2.5 2-4.5 4.5-4.5S42 25.5 42 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M24 38c2.5 3 5.5 4.5 8 4.5s5.5-1.5 8-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="18" cy="22" rx="3" ry="2.5" fill="currentColor" opacity="0.35"/>
+              <ellipse cx="46" cy="22" rx="3" ry="2.5" fill="currentColor" opacity="0.35"/>
+            </svg>
+          </div>
+          <p class="empty-text">Enter your dog's details and hit Calculate to see results</p>
+        </div>
+
+        <div class="results-content" id="results-content" hidden>
+          <h2 class="results-heading">Calculation Results</h2>
+
+          <div class="badge-row" id="badge-row" aria-label="Result summary badges">
+            <span class="badge" id="badge-size"></span>
+            <span class="badge" id="badge-breed" hidden></span>
+            <span class="badge badge-stage" id="badge-stage"></span>
+          </div>
+
+          <div class="ring-wrap" aria-label="Human age result">
+            <svg class="progress-ring" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+              <circle class="ring-track" cx="80" cy="80" r="68" />
+              <circle class="ring-progress" id="ring-progress" cx="80" cy="80" r="68" />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-value" id="ring-value">0</span>
+              <span class="ring-label">HUMAN YEARS</span>
+            </div>
+          </div>
+
+          <div class="journey">
+            <div class="journey-header">
+              <span class="journey-title">Life Journey</span>
+              <span class="journey-pct" id="journey-pct">0%</span>
+            </div>
+            <div class="journey-track" aria-hidden="true">
+              <div class="journey-fill" id="journey-fill"></div>
+              <span class="journey-marker" id="journey-marker">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                  <circle cx="10" cy="7" r="2.2"/>
+                  <circle cx="5.5" cy="5" r="1.8"/>
+                  <circle cx="14.5" cy="5" r="1.8"/>
+                  <circle cx="4" cy="9.5" r="1.6"/>
+                  <circle cx="16" cy="9.5" r="1.6"/>
+                  <ellipse cx="10" cy="13.5" rx="3.2" ry="2.4"/>
+                </svg>
+              </span>
+            </div>
+            <div class="journey-checkpoints" id="journey-checkpoints">
+              <span data-stage="puppy">Puppy</span>
+              <span data-stage="young">Young</span>
+              <span data-stage="adult">Adult</span>
+              <span data-stage="mature">Mature</span>
+              <span data-stage="senior">Senior</span>
+            </div>
+          </div>
+
+          <div class="share-actions" aria-label="Share or download results">
+            <button type="button" class="btn btn-share" id="btn-pdf">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M10 3v10M10 13l-3.5-3.5M10 13l3.5-3.5M4 16.5h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Download PDF
+            </button>
+            <button type="button" class="btn btn-share btn-whatsapp" id="btn-whatsapp">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M10 1.8C5.5 1.8 1.8 5.5 1.8 10c0 1.45.38 2.82 1.05 4L2 18.2l4.32-.84A8.15 8.15 0 0 0 10 18.2c4.5 0 8.2-3.7 8.2-8.2S14.5 1.8 10 1.8zm4.55 11.55c-.19.54-1.1 1-1.8 1.13-.48.1-1.1.18-3.2-.68-2.68-1.1-4.4-3.85-4.53-4.03-.13-.18-1.08-1.44-1.08-2.75s.68-1.95.92-2.22c.24-.27.53-.34.7-.34h.52c.17 0 .4-.06.62.47.24.56.77 1.94.84 2.08.07.14.11.3.02.48-.09.18-.13.3-.26.46-.13.16-.27.35-.39.47-.13.13-.26.27-.11.53.15.26.66 1.09 1.42 1.76 1.01.88 1.86 1.15 2.12 1.28.26.13.42.11.57-.07.16-.18.66-.77.84-1.03.18-.26.35-.22.59-.13.24.09 1.52.72 1.78.85.26.13.44.2.5.31.07.11.07.64-.12 1.18z"/>
+              </svg>
+              WhatsApp
+            </button>
+            <button type="button" class="btn btn-share btn-email" id="btn-email">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3.5 6.5L10 11l6.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Email
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
